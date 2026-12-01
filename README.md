@@ -1,2 +1,18 @@
 # Cyber-207-Final-Project
 Deliverables, test data and models stored within repository. 
+
+## `kevin_experiments.ipynb`: LLM experiments for Bot or Not
+This notebook compares LLM techniques (frozen embeddings, LoRA / 4-bit QLoRA fine-tuning of Qwen3.5, and zero/few-shot prompting) against engineered features + XGBoost. It uses the Gilani-2017 Twitter bot dataset, with one profile per account. Every neural network is capped at 3 GB of GPU memory.
+
+Setup (Windows, with uv installed):
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe torch --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+.venv/Scripts/python.exe -m ipykernel install --user --name bot-or-not
+# data -> data/raw/ (gitignored)
+.venv/Scripts/python.exe -c "import kagglehub,shutil; p=kagglehub.dataset_download('hashemalsalmi/title-twitter-bot-dataset'); shutil.copytree(p,'data/raw',dirs_exist_ok=True)"
+```
+
+GPU results are cached in `models/cache/` (gitignored). Set `RETRAIN = True` in the notebook to retrain. Figures and result tables are written to `results/`.

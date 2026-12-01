@@ -1,0 +1,7 @@
+model,mean_fold_auc,std_fold_auc,pooled_oof_auc,pooled_ci,pr_auc,f1
+Blend: XGBoost + Qwen3.5-0.8B LoRA (engineered text),0.87,0.013,0.869,"[0.855, 0.883]",0.851,0.753
+Blend: XGBoost + Qwen3.5-0.8B LoRA (profile text),0.865,0.017,0.859,"[0.845, 0.873]",0.846,0.751
+XGBoost (engineered features),0.861,0.015,0.861,"[0.846, 0.875]",0.849,0.748
+Qwen3.5-0.8B LoRA (engineered text),0.84,0.036,0.838,"[0.823, 0.853]",0.802,0.719
+Qwen3.5-0.8B LoRA (profile text),0.77,0.021,0.738,"[0.718, 0.756]",0.666,0.652
+TF-IDF + LR (profile text),0.739,0.009,0.738,"[0.718, 0.758]",0.679,0.632

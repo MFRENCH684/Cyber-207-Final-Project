@@ -1,0 +1,11 @@
+setting,n_feat,LR,XGB
+only: ALL features,51,0.85,0.866
+only: activity/temporal,7,0.821,0.817
+only: network/popularity,6,0.613,0.7
+only: profile flags,14,0.694,0.692
+only: name/bio stylometry,24,0.71,0.702
+drop: activity/temporal,44,0.766,0.783
+drop: network/popularity,45,0.85,0.851
+drop: profile flags,37,0.84,0.858
+drop: name/bio stylometry,27,0.842,0.858
+raw API numeric fields (no engineering),9,0.798,0.848

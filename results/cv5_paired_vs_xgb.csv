@@ -1,0 +1,6 @@
+model,delta_vs_xgb,ci_low,ci_high,p_not_better
+TF-IDF + LR (profile text),-0.123,-0.143,-0.103,1.0
+Qwen3.5-0.8B LoRA (profile text),-0.123,-0.143,-0.102,1.0
+Qwen3.5-0.8B LoRA (engineered text),-0.022,-0.036,-0.009,1.0
+Blend: XGBoost + Qwen3.5-0.8B LoRA (profile text),-0.002,-0.008,0.005,0.698
+Blend: XGBoost + Qwen3.5-0.8B LoRA (engineered text),0.008,0.002,0.014,0.004
