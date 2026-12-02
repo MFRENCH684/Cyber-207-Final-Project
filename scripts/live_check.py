@@ -211,6 +211,7 @@ def cmd_train(args):
 # ---------------------------------------------------------------------------------------------
 # X API fetch (paid) with a disk cache so no account is ever fetched twice
 # ---------------------------------------------------------------------------------------------
+<<<<<<< HEAD
 LABELS = ["bot", "human", "suspected"]
 
 
@@ -228,6 +229,21 @@ def read_accounts(path=ACCOUNTS_CSV):
     dup = acc.handle.str.lower().duplicated(keep=False)
     if dup.any():
         sys.exit(f"Duplicate handles in {path.name}:\n" + acc[dup].to_string())
+=======
+def read_accounts():
+    if not ACCOUNTS_CSV.exists():
+        sys.exit(f"{rel(ACCOUNTS_CSV)} not found.")
+    acc = pd.read_csv(ACCOUNTS_CSV, dtype=str, comment="#").fillna("")
+    acc["handle"] = acc.handle.str.strip().str.lstrip("@")
+    acc["expected_label"] = acc.expected_label.str.strip().str.lower()
+    bad = acc[~acc.handle.str.match(HANDLE_RE) | ~acc.expected_label.isin(["bot", "human"])]
+    if len(bad):
+        sys.exit("Invalid rows in accounts.csv (handle must be 1-15 of A-Z 0-9 _, label bot|human):\n"
+                 + bad.to_string())
+    dup = acc.handle.str.lower().duplicated(keep=False)
+    if dup.any():
+        sys.exit("Duplicate handles in accounts.csv:\n" + acc[dup].to_string())
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     return acc
 
 
@@ -251,12 +267,20 @@ def load_token():
 
 
 def cmd_fetch(args):
+<<<<<<< HEAD
     acc = read_accounts(args.accounts)
+=======
+    acc = read_accounts()
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     todo = [h for h in acc.handle if not cache_path(h).exists()]
     if args.only:
         todo = todo[:args.only]
     cached = len(acc) - len([h for h in acc.handle if not cache_path(h).exists()])
+<<<<<<< HEAD
     print(f"{len(acc)} accounts in {Path(args.accounts).name} | {cached} already cached | {len(todo)} to fetch")
+=======
+    print(f"{len(acc)} accounts in accounts.csv | {cached} already cached | {len(todo)} to fetch")
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     if not todo:
         print("Nothing to fetch."); return
     print(f"Estimated cost: {len(todo)} x ${PRICE_PER_USER:.3f} = ${len(todo) * PRICE_PER_USER:.2f} "
@@ -335,9 +359,13 @@ def v2_to_v1(u, fetched_at):
 
 
 def cmd_score(args):
+<<<<<<< HEAD
     acc = read_accounts(args.accounts)
     stem = Path(args.accounts).stem
     prefix = ("live" if stem == "accounts" else stem) + (f"_active{args.max_inactive_days}d" if args.max_inactive_days else "")
+=======
+    acc = read_accounts()
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     rows, unavailable = [], []
     for h, lab in zip(acc.handle, acc.expected_label):
         p = cache_path(h)
@@ -362,6 +390,7 @@ def cmd_score(args):
         cols = json.loads((MODEL_DIR / f"{slug}.features.json").read_text())
         m = xgb.XGBClassifier(); m.load_model(MODEL_DIR / f"{slug}.json")
         d[f"p_bot_{'verified' if 'verified' in slug else 'live'}"] = m.predict_proba(F[cols])[:, 1]
+<<<<<<< HEAD
     d["y"] = (d.expected_label == "bot").astype(int)          # "suspected" rows are excluded from metrics below
     n_dropped_inactive = 0
     if args.max_inactive_days:
@@ -369,6 +398,9 @@ def cmd_score(args):
         n_dropped_inactive = int((~keep).sum())
         d, F = d[keep].reset_index(drop=True), F[keep].reset_index(drop=True)
         print(f"Leaving out {n_dropped_inactive} accounts with no post in the last {args.max_inactive_days} days")
+=======
+    d["y"] = (d.expected_label == "bot").astype(int)
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     d["predicted"] = np.where(d.p_bot_live >= args.threshold, "bot", "human")
 
     out_cols = ["handle", "expected_label", "predicted", "p_bot_live", "p_bot_verified", "verified", "verified_type",
@@ -380,6 +412,7 @@ def cmd_score(args):
     out["days_since_last_post"] = F.days_since_last_status.round(0)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out.sort_values("p_bot_live", ascending=False).round({"p_bot_live": 4, "p_bot_verified": 4}).to_csv(
+<<<<<<< HEAD
         RESULTS_DIR / f"{prefix}_scores.csv", index=False)
     if unavailable:
         pd.DataFrame(unavailable).to_csv(RESULTS_DIR / f"{prefix}_unavailable.csv", index=False)
@@ -402,6 +435,17 @@ def cmd_score(args):
             print(f"  suspected, {name:<20s} flagged as bot {flagged}/{len(sus)} ({flagged / len(sus):.0%}), "
                   f"median p_bot {sus[col].median():.3f}")
     if len(d) and d.y.nunique() == 2:
+=======
+        RESULTS_DIR / "live_scores.csv", index=False)
+    if unavailable:
+        pd.DataFrame(unavailable).to_csv(RESULTS_DIR / "live_unavailable.csv", index=False)
+
+    metrics = dict(scored_at=now.isoformat(), threshold=args.threshold, n_scored=len(d), n_bots=int(d.y.sum()),
+                   n_humans=int((1 - d.y).sum()), n_unavailable=len(unavailable), n_not_fetched=not_fetched)
+    print(f"Scored {len(d)} accounts ({d.y.sum()} bot / {(1 - d.y).sum()} human); "
+          f"{len(unavailable)} unavailable, {not_fetched} not fetched yet")
+    if d.y.nunique() == 2:
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
         for col, name in (("p_bot_live", "live (no verified)"), ("p_bot_verified", "live + verified")):
             yhat = (d[col] >= args.threshold).astype(int)
             lo, hi = bootstrap_auc_ci(d.y, d[col])
@@ -414,10 +458,17 @@ def cmd_score(args):
             mm = metrics[name]
             print(f"  {name:<20s} AUC {mm['roc_auc']:.3f} [{lo:.3f}, {hi:.3f}] | acc {mm['accuracy']:.3f} "
                   f"| bots caught {tp}/{tp + fn} | humans flagged {fp}/{fp + tn}")
+<<<<<<< HEAD
     elif len(d):
         print("  Only one class scored so far; AUC needs both bots and humans.")
     (RESULTS_DIR / f"{prefix}_metrics.json").write_text(json.dumps(metrics, indent=2))
     print(f"Wrote {rel(RESULTS_DIR)}/{prefix}_scores.csv and {prefix}_metrics.json")
+=======
+    else:
+        print("  Only one class scored so far; AUC needs both bots and humans.")
+    (RESULTS_DIR / "live_metrics.json").write_text(json.dumps(metrics, indent=2))
+    print(f"Wrote {rel(RESULTS_DIR)}/live_scores.csv and live_metrics.json")
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
 
 
 def main():
@@ -429,11 +480,14 @@ def main():
     f.add_argument("--only", type=int, default=0, help="fetch only the first N uncached accounts (e.g. 1 for a test)")
     s = sub.add_parser("score", help="score cached profiles (free)")
     s.add_argument("--threshold", type=float, default=0.5)
+<<<<<<< HEAD
     s.add_argument("--max-inactive-days", type=int, default=0,
                    help="score only accounts that posted within N days (e.g. 183); results get an _active<N>d suffix")
     for p in (f, s):
         p.add_argument("--accounts", default=str(ACCOUNTS_CSV),
                        help="account list to use (default live/accounts.csv); e.g. live/suspected_ai_reply.csv")
+=======
+>>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
     args = ap.parse_args()
     {"train": cmd_train, "fetch": cmd_fetch, "score": cmd_score}[args.cmd](args)
 
