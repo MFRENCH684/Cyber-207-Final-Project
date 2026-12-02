@@ -1,0 +1,47 @@
+# Live X test (Matt)
+
+Tests the Bot-or-Not XGBoost model on real, current X accounts via the X API v2.
+
+## Why a retrained "live" model
+The notebook model was trained on 2017 Twitter v1.1 user objects. The v2 API does not return
+`geo_enabled`, `default_profile`, `has_extended_profile`, profile colours/background flags,
+translation flags or `lang`, so `scripts/live_check.py` retrains XGBoost (same hyper-parameters
+as the notebook) on the 34 features both sources share. `verified` is also left out of the primary
+model: the 2026 paid check is not the 2017 legacy badge. A `live + verified` variant is scored for comparison.
+
+On Gilani-2017 this costs almost nothing (`results/gilani_feature_set_comparison.csv`):
+
+| Feature set | Features | Test AUC | 5-fold CV AUC |
+|---|---|---|---|
+| notebook (all v1.1 features) | 51 | 0.835 | 0.860 ± 0.017 |
+| live + verified | 35 | 0.831 | 0.858 ± 0.013 |
+| live (no verified) | 34 | 0.833 | 0.858 ± 0.015 |
+
+v2 → feature mapping: `like_count` → favourites, `following_count` → friends, `tweet_count` →
+statuses; the last-post date is decoded from `most_recent_tweet_id` (no extra paid call); a default
+avatar is detected from `default_profile_images` in the image URL. Account age is measured from the fetch time.
+
+## Run it (Debian, from the repo root)
+```bash
+python3 -m venv .venv && .venv/bin/pip install pandas==3.1.2 numpy==2.5.5 scikit-learn==1.9.1 xgboost==3.4.1 requests
+mkdir -p data/raw && curl -fsSL https://botometer.osome.iu.edu/bot-repository/datasets/gilani-2017/gilani-2017.tar.gz | tar -xz -C data/raw
+
+.venv/bin/python scripts/live_check.py train                     # free: retrain + Gilani comparison
+# add accounts to live/accounts.csv, and X_BEARER_TOKEN=... to .env (gitignored)
+.venv/bin/python scripts/live_check.py fetch                     # free dry run: shows count and cost
+.venv/bin/python scripts/live_check.py fetch --only 1 --confirm  # $0.01 check that like_count comes back
+.venv/bin/python scripts/live_check.py fetch --confirm           # ~$0.01 per account, batched 100/request
+.venv/bin/python scripts/live_check.py score                     # free: writes results/
+```
+Every API response is cached in `data/live/` (gitignored), so no account is ever paid for twice.
+
+## Outputs (`live/results/`)
+- `live_scores.csv`: per-account bot probability (both models), prediction, and key stats.
+- `live_metrics.json`: ROC-AUC with bootstrap CI, accuracy, precision, recall, confusion matrix.
+- `live_unavailable.csv`: accounts the API did not return (suspended, deleted, renamed).
+- `live_model_feature_importance.csv`, `gilani_feature_set_comparison.csv`.
+
+## Caveats for the write-up
+- Labels and model are from 2017; 2026 bots and X itself have changed, so expect a lower AUC than on Gilani.
+- X's "Automated" label marks self-declared, mostly benign bots: a narrower group than Gilani's bots.
+- With ~100 accounts the AUC confidence interval is wide (roughly ±0.08); report the CI.

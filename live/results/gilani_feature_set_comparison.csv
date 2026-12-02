@@ -1,0 +1,4 @@
+feature_set,n_features,test_auc,test_auc_ci,cv5_mean_auc,cv5_std_auc
+notebook (all v1.1 features),51,0.8346,"[0.799, 0.870]",0.8601,0.0167
+live + verified,35,0.8308,"[0.795, 0.867]",0.8576,0.0135
+live (no verified),34,0.8326,"[0.797, 0.869]",0.8576,0.0146

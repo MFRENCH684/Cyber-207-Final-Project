@@ -1,7 +1,9 @@
 # Cyber-207-Final-Project
-Deliverables, test data and models stored within repository. 
+
+Deliverables, test data and models stored within repository.
 
 ## `kevin_experiments.ipynb`: classical ML and LLM experiments for Bot or Not
+
 This notebook first applies classical ML (engineered features with logistic regression and XGBoost), then experiments with adapting LLMs to the same task (frozen embeddings, LoRA / 4-bit QLoRA fine-tuning of Qwen3.5, and zero/few-shot prompting). It uses the Gilani-2017 Twitter bot dataset, with one profile per account. Every neural network is capped at 3 GB of GPU memory.
 
 Setup (Windows, with uv installed):
