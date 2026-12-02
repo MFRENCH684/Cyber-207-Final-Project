@@ -1,0 +1,3 @@
+# One account per row. handle without @; expected_label is bot or human.
+# Bots: accounts showing X's "Automated by @..." label. Humans: public individuals you are confident about.
+handle,expected_label,notes
