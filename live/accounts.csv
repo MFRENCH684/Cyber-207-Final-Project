@@ -1,3 +1,23 @@
 # One account per row. handle without @; expected_label is bot or human.
 # Bots: accounts showing X's "Automated by @..." label. Humans: public individuals you are confident about.
 handle,expected_label,notes
+big_ben_clock,bot,DORMANT (last post 2026-01-01); candidate: hourly BONG; label unverified
+year_progress,bot,candidate: year progress bar; label unverified
+nyt_first_said,bot,DORMANT (last post 2023-07-18); candidate: NYT first-use words; label unverified
+parliamentedits,bot,DORMANT (last post 2023-04-03); candidate: UK Parliament Wikipedia edits; label unverified
+USGSted,bot,DORMANT (last post 2025-09-23); candidate: USGS quake alerts M5.5+; label unverified
+LatestQuakes,bot,DORMANT (last post 2016-11-02); candidate: USGS quakes M2.5+; label unverified
+earthquakeBot,bot,DORMANT (last post 2026-04-28); candidate: quake alerts; label unverified
+UN_NERV,bot,candidate: Japan disaster alerts; label unverified
+MagicRealismBot,bot,DORMANT (last post 2023-04-14); candidate: story prompts; label unverified
+tinycarebot,bot,DORMANT (last post 2023-03-28); candidate: self-care reminders; label unverified
+everycolorbot,bot,DORMANT (last post 2022-11-28); candidate: random colours; label unverified
+briankrebs,human,DORMANT (last post 2025-06-20); candidate: security journalist; web list
+troyhunt,human,candidate: security researcher; web list
+RachelTobac,human,candidate: social engineering researcher; web list
+evacide,human,"DORMANT (last post 2024-11-23); candidate: Eva Galperin, EFF; web list"
+nicoleperlroth,human,candidate: security journalist; web list
+thegrugq,human,candidate: security researcher; web list
+DanielMiessler,human,candidate: security writer; web list
+BrianHonan,human,DORMANT (last post 2025-02-24); candidate: security consultant; web list
+SwiftOnSecurity,human,candidate: pseudonymous individual; web list
