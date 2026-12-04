@@ -2,6 +2,15 @@
 
 Tests the Bot-or-Not XGBoost model on real, current X accounts via the X API v2.
 
+## Scope and credit
+- **Base work (Kevin):** `kevin_experiments.ipynb` on branch `kevin-experiments` (commit `b76db65`):
+  the Gilani-2017 data preparation, engineered features and XGBoost model construction.
+- **This branch (Matt, `matt-live-test`):** applies that model in a live setting. It only adds
+  `live/` and `scripts/live_check.py`, plus a pointer in the top-level `README.md` and `.env` in
+  `.gitignore`. Kevin's notebook and results are unchanged.
+- The live model reuses the notebook's XGBoost hyper-parameters and feature definitions, limited
+  to the features the X API v2 still returns (see below).
+
 ## Why a retrained "live" model
 The notebook model was trained on 2017 Twitter v1.1 user objects. The v2 API does not return
 `geo_enabled`, `default_profile`, `has_extended_profile`, profile colours/background flags,
