@@ -8,6 +8,8 @@ Tests the Bot-or-Not XGBoost model on real, current X accounts via the X API v2.
 - **This branch (Matt, `matt-live-test`):** applies that model in a live setting. It only adds
   `live/` and `scripts/live_check.py`, plus a pointer in the top-level `README.md` and `.env` in
   `.gitignore`. Kevin's notebook and results are unchanged.
+- **Also merged in (Akheem):** `adversarial_test.ipynb` and its files (`README_adversarial.md`), from
+  `kevin-experiments` commit `22ffb78`. It is separate work and is not part of the live test.
 - The live model reuses the notebook's XGBoost hyper-parameters and feature definitions, limited
   to the features the X API v2 still returns (see below).
 
