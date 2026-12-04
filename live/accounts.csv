@@ -21,11 +21,19 @@ thegrugq,human,candidate: security researcher; web list
 DanielMiessler,human,candidate: security writer; web list
 BrianHonan,human,DORMANT (last post 2025-02-24); candidate: security consultant; web list
 SwiftOnSecurity,human,candidate: pseudonymous individual; web list
-AutoTaylorAlert,bot,"Matt batch 2: fan-alert account; label unverified"
-AutoFrankAlerts,bot,"Matt batch 2: fan-alert account; label unverified"
-AutomatedTV,bot,"Matt batch 2: unsure; label unverified"
-ShamsCharania,human,"Matt batch 2: NBA reporter"
-Acyn,human,"Matt batch 2: posts political clips"
-lavern_spicer,human,"Matt batch 2: politician"
-ottomate,human,"Matt batch 2: unsure, check personal account"
-westerosies,human,"Matt batch 2: unsure, fan account"
+AutoTaylorAlert,bot,"DORMANT (last post 2026-02-20); self-declared alert bot (""Automated Taylor Swift""); label unverified"
+AutoFrankAlerts,bot,"DORMANT (last post 2026-04-17); self-declared alert bot, same bio template as AutoTaylorAlert; label unverified"
+ShamsCharania,human,Matt batch 2: NBA reporter
+Acyn,human,Matt batch 2: posts political clips
+lavern_spicer,human,Matt batch 2: politician
+Rainmaker1973,human,"Matt batch 3: Massimo, science clips; borderline, ~86 posts/day"
+RahulTechX,human,"Matt batch 3: checked: personal profile, normal activity"
+GutierrezCap_,human,"Matt batch 3: checked: personal profile, normal activity"
+Gelincik1881,human,"Matt batch 3: checked: personal profile, normal activity"
+Farukuuuu,human,"Matt batch 3: borderline, ~22 posts/day"
+PapiSleepy_RF,human,"Matt batch 3: checked: personal profile, normal activity"
+Zen_with_AI,human,"Matt batch 3: checked: personal profile, normal activity"
+CollinRugg,human,"Matt batch 4: Collin Rugg, Trending Politics co-owner; headline-style posts, may have staff help"
+hitagiesmejor,human,"Matt batch 4: checked: personal profile, normal activity"
+GORMTHEOLD25,human,"Matt batch 4: borderline, partly promotes own studio"
+2muchbwiti,human,"Matt batch 4: checked: personal profile, normal activity"
