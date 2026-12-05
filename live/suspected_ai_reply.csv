@@ -1,7 +1,8 @@
 # Side set, NOT part of the main bot/human test. Source: blockedforaireply.com (formerly
 # blockedforaireply.levels.io), a crowd-reported list of accounts posting "AI reply spam" on X;
 # reports are reviewed before listing, appeals exist, no published accuracy. Label "suspected" =
-# reported for AI replies, not confirmed automated. 55 handles taken from the list on 2026-12-04.
+# reported for AI replies, not confirmed automated. 55 handles taken from the list on 2026-12-04;
+# later rows say their own source in the notes column.
 handle,expected_label,notes
 aryanfld,suspected,blockedforaireply list
 monarch9034,suspected,blockedforaireply list
@@ -58,3 +59,4 @@ AliAhmedDiyWeb,suspected,blockedforaireply list
 Volumnai2026,suspected,blockedforaireply list
 mafynudk73910,suspected,blockedforaireply list
 nickthelegend88,suspected,blockedforaireply list
+JordanVossAI,suspected,"NOT from blockedforaireply: added by Matt 2026-12-05; created 2026-10-27, ~99 posts/day, follow-back pattern"

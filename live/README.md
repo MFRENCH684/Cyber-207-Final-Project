@@ -47,7 +47,8 @@ mkdir -p data/raw && curl -fsSL https://botometer.osome.iu.edu/bot-repository/da
 Every API response is cached in `data/live/` (gitignored), so no account is ever paid for twice.
 
 ## Side set: suspected AI-reply accounts
-`live/suspected_ai_reply.csv` holds 55 accounts from blockedforaireply.com, a crowd-reported list of
+`live/suspected_ai_reply.csv` holds 55 accounts from blockedforaireply.com (plus a few added by hand,
+marked in the notes column), a crowd-reported list of
 accounts posting "AI reply spam" on X. They are labelled `suspected`, not `bot`: listing is not proof
 of automation. They are kept out of the main bot/human metrics and scored on their own:
 ```bash
