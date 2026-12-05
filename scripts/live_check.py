@@ -337,7 +337,7 @@ def v2_to_v1(u, fetched_at):
 def cmd_score(args):
     acc = read_accounts(args.accounts)
     stem = Path(args.accounts).stem
-    prefix = "live" if stem == "accounts" else stem
+    prefix = ("live" if stem == "accounts" else stem) + (f"_active{args.max_inactive_days}d" if args.max_inactive_days else "")
     rows, unavailable = [], []
     for h, lab in zip(acc.handle, acc.expected_label):
         p = cache_path(h)
@@ -363,6 +363,12 @@ def cmd_score(args):
         m = xgb.XGBClassifier(); m.load_model(MODEL_DIR / f"{slug}.json")
         d[f"p_bot_{'verified' if 'verified' in slug else 'live'}"] = m.predict_proba(F[cols])[:, 1]
     d["y"] = (d.expected_label == "bot").astype(int)          # "suspected" rows are excluded from metrics below
+    n_dropped_inactive = 0
+    if args.max_inactive_days:
+        keep = (F.days_since_last_status <= args.max_inactive_days).to_numpy()
+        n_dropped_inactive = int((~keep).sum())
+        d, F = d[keep].reset_index(drop=True), F[keep].reset_index(drop=True)
+        print(f"Leaving out {n_dropped_inactive} accounts with no post in the last {args.max_inactive_days} days")
     d["predicted"] = np.where(d.p_bot_live >= args.threshold, "bot", "human")
 
     out_cols = ["handle", "expected_label", "predicted", "p_bot_live", "p_bot_verified", "verified", "verified_type",
@@ -383,7 +389,8 @@ def cmd_score(args):
 
     metrics = dict(scored_at=now.isoformat(), threshold=args.threshold, n_scored=len(d) + len(sus),
                    n_bots=int(d.y.sum()), n_humans=int((1 - d.y).sum()), n_suspected=len(sus),
-                   n_unavailable=len(unavailable), n_not_fetched=not_fetched)
+                   n_unavailable=len(unavailable), n_not_fetched=not_fetched,
+                   max_inactive_days=args.max_inactive_days, n_dropped_inactive=n_dropped_inactive)
     print(f"Scored {len(d) + len(sus)} accounts ({d.y.sum()} bot / {(1 - d.y).sum()} human / {len(sus)} suspected); "
           f"{len(unavailable)} unavailable, {not_fetched} not fetched yet")
     if len(sus):
@@ -422,6 +429,8 @@ def main():
     f.add_argument("--only", type=int, default=0, help="fetch only the first N uncached accounts (e.g. 1 for a test)")
     s = sub.add_parser("score", help="score cached profiles (free)")
     s.add_argument("--threshold", type=float, default=0.5)
+    s.add_argument("--max-inactive-days", type=int, default=0,
+                   help="score only accounts that posted within N days (e.g. 183); results get an _active<N>d suffix")
     for p in (f, s):
         p.add_argument("--accounts", default=str(ACCOUNTS_CSV),
                        help="account list to use (default live/accounts.csv); e.g. live/suspected_ai_reply.csv")

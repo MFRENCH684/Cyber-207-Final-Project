@@ -1,0 +1,24 @@
+{
+  "scored_at": "2026-12-05T22:41:32.822221+00:00",
+  "threshold": 0.5,
+  "n_scored": 56,
+  "n_bots": 0,
+  "n_humans": 0,
+  "n_suspected": 56,
+  "n_unavailable": 0,
+  "n_not_fetched": 0,
+  "max_inactive_days": 0,
+  "n_dropped_inactive": 0,
+  "suspected": {
+    "live (no verified)": {
+      "flagged_as_bot": 11,
+      "share_flagged": 0.1964,
+      "median_p_bot": 0.1704
+    },
+    "live + verified": {
+      "flagged_as_bot": 11,
+      "share_flagged": 0.1964,
+      "median_p_bot": 0.1291
+    }
+  }
+}
