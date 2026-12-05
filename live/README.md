@@ -43,6 +43,7 @@ mkdir -p data/raw && curl -fsSL https://botometer.osome.iu.edu/bot-repository/da
 .venv/bin/python scripts/live_check.py fetch --only 1 --confirm  # $0.01 check that like_count comes back
 .venv/bin/python scripts/live_check.py fetch --confirm           # ~$0.01 per account, batched 100/request
 .venv/bin/python scripts/live_check.py score                     # free: writes results/
+.venv/bin/python scripts/live_check.py score --max-inactive-days 183  # free: active accounts only (_active183d files)
 ```
 Every API response is cached in `data/live/` (gitignored), so no account is ever paid for twice.
 

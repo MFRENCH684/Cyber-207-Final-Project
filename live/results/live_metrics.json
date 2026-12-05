@@ -1,0 +1,46 @@
+{
+  "scored_at": "2026-12-05T22:45:23.746433+00:00",
+  "threshold": 0.5,
+  "n_scored": 45,
+  "n_bots": 18,
+  "n_humans": 27,
+  "n_suspected": 0,
+  "n_unavailable": 0,
+  "n_not_fetched": 0,
+  "max_inactive_days": 0,
+  "n_dropped_inactive": 0,
+  "live (no verified)": {
+    "roc_auc": 0.8519,
+    "auc_ci": [
+      0.726,
+      0.958
+    ],
+    "accuracy": 0.7333,
+    "precision": 0.65,
+    "recall": 0.7222,
+    "f1": 0.6842,
+    "confusion": {
+      "tp": 13,
+      "fn": 5,
+      "fp": 7,
+      "tn": 20
+    }
+  },
+  "live + verified": {
+    "roc_auc": 0.856,
+    "auc_ci": [
+      0.721,
+      0.963
+    ],
+    "accuracy": 0.7778,
+    "precision": 0.75,
+    "recall": 0.6667,
+    "f1": 0.7059,
+    "confusion": {
+      "tp": 12,
+      "fn": 6,
+      "fp": 4,
+      "tn": 23
+    }
+  }
+}
