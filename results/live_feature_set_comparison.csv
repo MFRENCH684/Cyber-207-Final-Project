@@ -1,0 +1,4 @@
+feature_set,n_features,test_auc,test_auc_ci,cv5_mean_auc,cv5_std_auc
+all v1.1 features (Part 1 model),51,0.838,"[0.802, 0.874]",0.861,0.017
+live + verified,35,0.832,"[0.797, 0.870]",0.857,0.016
+live (no verified),34,0.833,"[0.798, 0.871]",0.856,0.014
