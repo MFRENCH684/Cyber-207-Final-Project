@@ -4,11 +4,11 @@ Deliverables, test data and models stored within repository.
 
 ## `live/`: live X test of the XGBoost model
 
-Retrains XGBoost on the features the X API v2 still provides, then scores current X accounts. See [`live/README.md`](live/README.md).
+Retrains XGBoost on the features the X API v2 still provides, then scores current X accounts. The analysis is merged into Part 4 (Section 18) of `kevin_experiments.ipynb`; `scripts/live_check.py` is still the tool for fetching new accounts. See [`live/README.md`](live/README.md).
 
 ## `kevin_experiments.ipynb`: classical ML and LLM experiments for Bot or Not
 
-This notebook first applies classical ML (engineered features with logistic regression and XGBoost), then experiments with adapting LLMs to the same task (frozen embeddings, LoRA / 4-bit QLoRA fine-tuning of Qwen3.5, and zero/few-shot prompting). It uses the Gilani-2017 Twitter bot dataset, with one profile per account. Every neural network is capped at 3 GB of GPU memory.
+This notebook first applies classical ML (engineered features with logistic regression and XGBoost), then experiments with adapting LLMs to the same task (frozen embeddings, LoRA / 4-bit QLoRA fine-tuning of Qwen3.5, and zero/few-shot prompting), and finally tests the models against evasion attacks and on live X accounts (Part 4, Sections 17 and 18). It uses the Gilani-2017 Twitter bot dataset, with one profile per account. Every neural network is capped at 3 GB of GPU memory.
 
 Setup (Windows, with uv installed):
 
