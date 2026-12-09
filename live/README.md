@@ -1,18 +1,17 @@
-# Live X test (Matt)
+# Live X test
 
-Tests the Bot-or-Not XGBoost model on real, current X accounts via the X API v2.
+This tests our Bot-or-Not XGBoost model on real, current X accounts through the X API v2.
 
 ## Scope and credit
 
-- **Base work (Kevin):** `kevin_experiments.ipynb` on branch `kevin-experiments` (commit `b76db65`):
-  the Gilani-2017 data preparation, engineered features and XGBoost model construction.
-- **This branch (Matt, `matt-live-test`):** applies that model in a live setting. It only adds
-  `live/` and `scripts/live_check.py`, plus a pointer in the top-level `README.md` and `.env` in
-  `.gitignore`. The analysis is now merged into Part 4 (Section 18) of `kevin_experiments.ipynb`. It reads a redacted
-  copy of the fetched profiles, `data/live/live_profiles.jsonl` (gitignored, team use only), so its numbers differ slightly from
-  `results/` here (see the note in Section 18.3).
-- **Also merged in (Akheem):** `adversarial_test.ipynb` and its files (`README_adversarial.md`), from
-  `kevin-experiments` commit `22ffb78`. It is separate work and is not part of the live test.
+- Kevin built the base model in `kevin_experiments.ipynb`: the Gilani-2017 data preparation, the
+  engineered features and the XGBoost model.
+- My part is applying that model to live accounts: `live/` and `scripts/live_check.py`. Kevin later
+  merged this analysis into Part 4 (Section 18) of his notebook. The notebook reads a redacted copy of
+  the fetched profiles, `data/live/live_profiles.jsonl` (gitignored, team use only), so its numbers
+  differ slightly from `live/results/` (Section 18 explains why).
+- Akheem's adversarial test (`adversarial_test.ipynb`, `README_adversarial.md`) is separate work and
+  isn't part of the live test.
 - The live model reuses the notebook's XGBoost hyper-parameters and feature definitions, limited
   to the features the X API v2 still returns (see below).
 
@@ -73,7 +72,10 @@ This writes `suspected_ai_reply_scores.csv` and `suspected_ai_reply_metrics.json
 - `live_unavailable.csv`: accounts the API did not return (suspended, deleted, renamed).
 - `live_model_feature_importance.csv`, `gilani_feature_set_comparison.csv`.
 
-## Caveats for the write-up
-- Labels and model are from 2017; 2026 bots and X itself have changed, so expect a lower AUC than on Gilani.
-- X's "Automated" label marks self-declared, mostly benign bots: a narrower group than Gilani's bots.
-- With ~100 accounts the AUC confidence interval is wide (roughly ±0.08); report the CI.
+## Caveats
+- The model and its labels are from 2017. Bots and X have both changed since then, so a good score on
+  Gilani doesn't guarantee a good live score.
+- Our live bots describe themselves as automated, and most are harmless. That's a narrower group than
+  Gilani's bots, and easier to spot.
+- With only 45 labelled accounts the AUC confidence interval is wide (0.73 to 0.96 on the full set),
+  so we always report it.

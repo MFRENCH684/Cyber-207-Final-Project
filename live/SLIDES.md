@@ -1,4 +1,4 @@
-# Live X test: slide content (Matt)
+# Live X test: slide content
 
 Slide-ready text for the live test section. Numbers come from `live/results/` (scored 2026-12-05).
 Each slide has the on-slide text, then speaker notes.
@@ -8,10 +8,10 @@ Each slide has the on-slide text, then speaker notes.
 ## Slide 1: Does the model work on today's X?
 
 **On the slide**
-- Took Kevin's XGBoost bot model (trained on 2017 Gilani data) and ran it on live X accounts
+- We took Kevin's XGBoost bot model (trained on 2017 Gilani data) and ran it on live X accounts
 - X API v2 no longer returns some 2017 fields, so we retrained on the **34 features both share**
 - Cost of dropping those fields on the 2017 data: almost none (5-fold CV AUC **0.858** vs **0.860**)
-- Pulled 45 labelled accounts (18 bots, 27 humans) + 56 suspected AI-reply accounts; **$1.46** in API fees
+- We pulled 45 labelled accounts (18 bots, 27 humans) + 56 suspected AI-reply accounts; **$1.46** in API fees
 
 **Speaker notes**
 - Same feature code and hyperparameters as Kevin's notebook; only the features the v2 API can't
