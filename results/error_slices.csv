@@ -1,4 +1,4 @@
-slice,n,bot_rate,err_FEAT,auc_FEAT,err_LLM,auc_LLM,err_HYBRID,auc_HYBRID
+slice,n,bot_rate,err_XGBoost,auc_XGBoost,err_LLM,auc_LLM,err_Hybrid,auc_Hybrid
 pop_band=~1K,919,0.412,0.157,0.905,0.194,0.878,0.166,0.913
 pop_band=~100K,1016,0.474,0.279,0.783,0.312,0.757,0.276,0.788
 pop_band=~1M,475,0.389,0.168,0.887,0.181,0.897,0.143,0.91
