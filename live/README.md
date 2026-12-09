@@ -48,7 +48,6 @@ mkdir -p data/raw && curl -fsSL https://botometer.osome.iu.edu/bot-repository/da
 .venv/bin/python scripts/live_check.py fetch --only 1 --confirm  # $0.01 check that like_count comes back
 .venv/bin/python scripts/live_check.py fetch --confirm           # ~$0.01 per account, batched 100/request
 .venv/bin/python scripts/live_check.py score                     # free: writes results/
-<<<<<<< HEAD
 .venv/bin/python scripts/live_check.py score --max-inactive-days 183  # free: active accounts only (_active183d files)
 ```
 
@@ -68,12 +67,6 @@ of automation. They are kept out of the main bot/human metrics and scored on the
 
 This writes `suspected_ai_reply_scores.csv` and `suspected_ai_reply_metrics.json` (share flagged as bot).
 
-=======
-
-```
-Every API response is cached in `data/live/` (gitignored), so no account is ever paid for twice.
-
->>>>>>> 82e05fc (Add live X test: live-compatible XGBoost retrain, X API fetch, scoring)
 ## Outputs (`live/results/`)
 - `live_scores.csv`: per-account bot probability (both models), prediction, and key stats.
 - `live_metrics.json`: ROC-AUC with bootstrap CI, accuracy, precision, recall, confusion matrix.
@@ -84,4 +77,3 @@ Every API response is cached in `data/live/` (gitignored), so no account is ever
 - Labels and model are from 2017; 2026 bots and X itself have changed, so expect a lower AUC than on Gilani.
 - X's "Automated" label marks self-declared, mostly benign bots: a narrower group than Gilani's bots.
 - With ~100 accounts the AUC confidence interval is wide (roughly ±0.08); report the CI.
-```
