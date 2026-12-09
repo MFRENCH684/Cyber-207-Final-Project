@@ -1,6 +1,6 @@
 # Adversarial test (Akheem)
 
-`adversarial_test.ipynb` checks how easily a bot operator can get past our XGBoost model by editing the bot's profile, and tests two defenses. It uses Kevin's data loading, 51 features and XGBoost settings, so the numbers line up with `kevin_experiments.ipynb`.
+`adversarial_test.ipynb` checks how easily a bot operator can get past our XGBoost model by editing the bot's profile, and tests two defenses. It uses Kevin's data loading, 51 features and XGBoost settings, so the numbers line up with `submission.ipynb`.
 
 ## Run it
 Same setup as Kevin's README. The data goes in `data/raw/` (`gilani-2017.tsv`, `gilani-2017_tweets.json`). It only needs pandas, numpy, scikit-learn, xgboost and matplotlib, all already in `requirements.txt`. No GPU, runs in under a minute.

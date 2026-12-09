@@ -2,11 +2,11 @@
 
 Our Cyber 207 final project asks three questions. Can a model tell a bot account from a human one by its profile? Can a bot operator get past it? And does it still work on X today?
 
-The full analysis, with code and figures, is in `kevin_experiments.ipynb`. The numbers below come from it and from `results/` and `live/results/`, as of December 8, 2026.
+The full analysis, with code and figures, is in `submission.ipynb`. The numbers below come from it and from `results/` and `live/results/`, as of December 8, 2026.
 
 ## Team
 
-- **Kevin** prepared the data, engineered the features, ran the classical ML and LLM experiments and wrote the conclusions (`kevin_experiments.ipynb`, `results/`, `dataset_notes.md`).
+- **Kevin** prepared the data, engineered the features, ran the classical ML and LLM experiments and wrote the conclusions (`submission.ipynb`, `results/`, `dataset_notes.md`).
 - **Akheem** tested how bots can evade the model and tried two defenses (`adversarial_test.ipynb`, `README_adversarial.md`; notebook Section 17).
 - **Matt** ran the model on live X accounts through the X API v2 (`scripts/live_check.py`, `live/`; notebook Section 18).
 

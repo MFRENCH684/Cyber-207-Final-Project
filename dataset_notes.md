@@ -26,7 +26,7 @@ Other facts:
 - The authors' data page (<https://www.cl.cam.ac.uk/~szuhg2/data.html>) is listed as the contact. It blocks automated fetches (HTTP 403), so it is **unchecked**. Open it in a browser to see whether the raw tweets from the original paper were ever released.
 - Re-fetching the tweets from the IDs is not realistic: the Twitter/X API is paid now, and many of these accounts no longer exist.
 
-**What we use instead of tweet text** (`kevin_experiments.ipynb`):
+**What we use instead of tweet text** (`submission.ipynb`):
 - **Profile free text** (name, handle, location, URL, bio) as the text input for TF-IDF and the LLMs.
 - **Count-based activity features**: tweets/day = `statuses_count` ÷ account age, likes per tweet, and so on.
 

@@ -4,7 +4,7 @@ This tests our Bot-or-Not XGBoost model on real, current X accounts through the 
 
 ## Scope and credit
 
-- Kevin built the base model in `kevin_experiments.ipynb`: the Gilani-2017 data preparation, the
+- Kevin built the base model in `submission.ipynb`: the Gilani-2017 data preparation, the
   engineered features and the XGBoost model.
 - My part is applying that model to live accounts: `live/` and `scripts/live_check.py`. Kevin later
   merged this analysis into Part 4 (Section 18) of his notebook. The notebook reads a redacted copy of
