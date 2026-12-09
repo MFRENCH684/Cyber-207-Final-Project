@@ -1,19 +1,12 @@
 # Live X test
 
-This tests our Bot-or-Not XGBoost model on real, current X accounts through the X API v2.
+This tests our Bot-or-Not XGBoost model on real, current X accounts through the X API v2. The
+analysis is Section 18 of `submission.ipynb`. This folder holds the account lists, the script's
+results and the steps to fetch more accounts.
 
-## Scope and credit
-
-- Kevin built the base model in `submission.ipynb`: the Gilani-2017 data preparation, the
-  engineered features and the XGBoost model.
-- My part is applying that model to live accounts: `live/` and `scripts/live_check.py`. Kevin later
-  merged this analysis into Part 4 (Section 18) of his notebook. The notebook reads a redacted copy of
-  the fetched profiles, `data/live/live_profiles.jsonl` (gitignored, team use only), so its numbers
-  differ slightly from `live/results/` (Section 18 explains why).
-- Akheem's adversarial test (`adversarial_test.ipynb`, `README_adversarial.md`) is separate work and
-  isn't part of the live test.
-- The live model reuses the notebook's XGBoost hyper-parameters and feature definitions, limited
-  to the features the X API v2 still returns (see below).
+Section 18 scores a copy of these profiles with location and URL text withheld
+(`data/live/live_profiles.jsonl`, gitignored), so its numbers differ from `live/results/` by up to
+0.01 AUC.
 
 ## Why a retrained "live" model
 

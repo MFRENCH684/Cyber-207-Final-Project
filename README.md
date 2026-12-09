@@ -1,16 +1,26 @@
-# Cyber-207-Final-Project
+# Bot or Not: Cyber 207 Final Project
 
-Deliverables, test data and models stored within repository.
+We classify Twitter/X accounts as bots or humans from their profiles, compare classical ML with LLMs, test how cheaply a bot operator can evade the model, and run it on live X accounts. The write-up, code and results are all in `submission.ipynb`.
 
-## `live/`: live X test of the XGBoost model
+## Team
 
-Retrains XGBoost on the features the X API v2 still provides, then scores current X accounts. The analysis is merged into Part 4 (Section 18) of `submission.ipynb`; `scripts/live_check.py` is still the tool for fetching new accounts. See [`live/README.md`](live/README.md).
+- **Kevin**: data preparation, feature engineering, the classical ML and LLM experiments, and the conclusions (Parts 1–3 of `submission.ipynb`).
+- **Akheem**: evasion attacks and the two defenses (Section 17).
+- **Matt**: the live X test through the X API v2 (Section 18, `live/`, `scripts/live_check.py`).
 
-## `submission.ipynb`: classical ML and LLM experiments for Bot or Not
+## Files
 
-This notebook first applies classical ML (engineered features with logistic regression and XGBoost), then experiments with adapting LLMs to the same task (frozen embeddings, LoRA / 4-bit QLoRA fine-tuning of Qwen3.5, and zero/few-shot prompting), and finally tests the models against evasion attacks and on live X accounts (Part 4, Sections 17 and 18). It uses the Gilani-2017 Twitter bot dataset, with one profile per account. Every neural network is capped at 3 GB of GPU memory.
+| Path | Contents |
+|---|---|
+| `submission.ipynb` | The full project: data, features, models, error analysis, security evaluation and conclusions |
+| `results/` | Figures and result tables written by the notebook |
+| `live/` | Account lists and results for the live X test; see [`live/README.md`](live/README.md) |
+| `scripts/live_check.py` | Fetches current X profiles and scores them |
+| `Cyber 207 Final Project Baseline Report.pdf` | Our earlier baseline report |
 
-Setup (Windows, with uv installed):
+## Setup
+
+Windows, with uv installed:
 
 ```bash
 uv venv --python 3.12 .venv
@@ -21,4 +31,6 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 .venv/Scripts/python.exe -c "import kagglehub,shutil; p=kagglehub.dataset_download('hashemalsalmi/title-twitter-bot-dataset'); shutil.copytree(p,'data/raw',dirs_exist_ok=True)"
 ```
 
-GPU results are cached in `models/cache/` (gitignored). Set `RETRAIN = True` in the notebook to retrain. Figures and result tables are written to `results/`.
+The notebook caps each neural network at 3 GB of GPU memory. GPU results are cached in `models/cache/`. Set `RETRAIN = True` in the notebook to retrain. Figures and result tables are written to `results/`.
+
+The raw data (`data/raw/`), the fetched live profiles (`data/live/`) and the model cache (`models/cache/`) are gitignored, so they are not in the repo.
